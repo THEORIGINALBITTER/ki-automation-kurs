@@ -5,12 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KI-Automation · Kursseite</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--flaeche:light-dark(#fff,#1f2124);--ink:light-dark(#111,#f1f1f1);--leise:light-dark(#55585e,#a9adb5);--linie:light-dark(#cfd2d6,#383b40);--akzent:light-dark(#c73c00,#ff7a3d);--aufakzent:light-dark(#fff,#141517)}
+/* CI FutureWay KI Akademie: master/ci/ci.json */
+@font-face{font-family:Archivo;font-weight:400;font-display:swap;src:url(marke/Archivo-Regular.ttf) format("truetype")}@font-face{font-family:Archivo;font-weight:500;font-display:swap;src:url(marke/Archivo-Medium.ttf) format("truetype")}@font-face{font-family:Archivo;font-weight:600;font-display:swap;src:url(marke/Archivo-SemiBold.ttf) format("truetype")}@font-face{font-family:Archivo;font-weight:800;font-display:swap;src:url(marke/Archivo-ExtraBold.ttf) format("truetype")}@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(marke/InstrumentSerif-Italic.ttf) format("truetype")}
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f5,#141517);--flaeche:light-dark(#fff,#1f2124);--ink:light-dark(#111,#f1f1f1);--leise:light-dark(#55585e,#a9adb5);--linie:light-dark(#cfd2d6,#383b40);--akzent:light-dark(#257d74,#34978c);--aufakzent:light-dark(#fff,#141517);--verlauf:linear-gradient(90deg,#257d74,#2b8a80 55%,#34978c)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:920px;margin:0 auto;padding:40px 20px 80px}
-h1{font-size:30px;line-height:1.1;margin:0 0 6px;font-weight:600}
-h2{font-size:22px;line-height:1.2;margin:40px 0 14px}
+h1{font-size:30px;line-height:1.1;margin:0 0 6px;font-weight:500;letter-spacing:-.03em}
+h1 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0;font-size:1.08em;background:var(--verlauf);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(prefers-color-scheme:dark){h1 em{background:none;color:var(--akzent)}}
+.kopfzeile{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:14px;margin-bottom:28px;border-bottom:2px solid;border-image:var(--verlauf) 1}
+.kopfzeile img{height:38px;width:auto;display:block}
+h2{font-size:22px;line-height:1.2;margin:40px 0 14px;font-weight:500;letter-spacing:-.03em}
 h3{font-size:20px;line-height:1.25;margin:4px 0 2px}
 .leise{color:var(--leise)}
 a{color:inherit;text-underline-offset:3px}a:hover{color:var(--akzent)}
@@ -33,7 +39,10 @@ footer{margin-top:48px;font-size:14px}
 </head>
 <body>
 <main>
-<h1>KI-Automation · Kursseite</h1>
+<div class="kopfzeile">
+<picture><source srcset="marke/logo-caslon-weiss.svg" media="(prefers-color-scheme: dark)"><img src="marke/logo-caslon-farbig-transparent.png" alt="FutureWay KI Akademie"></picture>
+</div>
+<h1>KI-Automation · <em>Kursseite</em></h1>
 <p class="leise" style="margin:0">Alle Projekttage mit Startordner und Lösung. Lesezeichen setzen – der Link bleibt den ganzen Kurs gleich.</p>
 
 <h2 id="heute-titel">Heute</h2>
@@ -52,7 +61,7 @@ footer{margin-top:48px;font-size:14px}
 <h2>Alle Tage</h2>
 <div id="alle"></div>
 
-<footer class="leise">Fallfirma Lindgrün Haustechnik GmbH – alle Firmen, Personen und Daten sind erfunden. Stand: 16.12.2026 20:34</footer>
+<footer class="leise">Fallfirma Lindgrün Haustechnik GmbH – alle Firmen, Personen und Daten sind erfunden. Stand: 16.12.2026 21:22</footer>
 </main>
 <script>
 const TAGE = [{"nr": "08", "thema": "1.8 Multi-Agent-Systeme", "datum": "2026-12-16", "datum_lang": "Mittwoch, 16. Dezember 2026", "repo": "https://github.com/THEORIGINALBITTER/ki-automation-tag08-student", "zip": "https://github.com/THEORIGINALBITTER/ki-automation-tag08-student/raw/main/zip/ki-automation-tag08-student.zip", "loesung": "https://github.com/THEORIGINALBITTER/ki-automation-tag08-student/raw/main/zip/ki-automation-tag08-loesung.zip", "stationen": ["Warum mehrere Agenten?", "Rollen festlegen: Aufgabe und Rechte", "Wie kommt der Agent an die Dateien?", "Rechte und Werkzeuge: so wenig wie nötig", "Übergabe als JSON", "Der Prüfer: Macher und Prüfer", "Du gibst frei"]}, {"nr": "09", "thema": "1.8 Orchestrierung und Swarms", "datum": "2026-12-17", "datum_lang": "Donnerstag, 17. Dezember 2026", "repo": "https://github.com/THEORIGINALBITTER/ki-automation-tag09-student", "zip": "https://github.com/THEORIGINALBITTER/ki-automation-tag09-student/raw/main/zip/ki-automation-tag09-student.zip", "loesung": "", "stationen": ["Welches Muster passt?", "Der Chef-Agent", "Der Chef-Auftrag", "Der Schwarm", "Token vervielfachen sich", "Kontrolle: du gibst frei"]}];
