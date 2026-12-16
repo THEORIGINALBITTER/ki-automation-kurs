@@ -1,4 +1,4 @@
-# KI-Automation · Kursseite
+# KI-Projektmanager · Kursseite
 
 Alle Projekttage mit Startordner und Lösung: **https://theoriginalbitter.github.io/ki-automation-kurs/**
 
