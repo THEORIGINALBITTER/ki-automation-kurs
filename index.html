@@ -54,16 +54,18 @@ footer{margin-top:48px;font-size:14px}
 <li>Im Ordner <code>lindgruen-tagNN</code> doppelklicken: <code>start-mac.command</code> (Mac) oder <code>start-windows.bat</code> (Windows). Das Dashboard öffnet sich.</li>
 <li>Den Ordner in Claude (Bereich Code) öffnen. Was du heute selbst baust, zeigt das Dashboard unter „Ordnersystem“.</li>
 <li>Die <b>Lösung</b> kommt am Ende des Tages. Bau erst selbst – dafür ist der Tag da.</li>
+<li>Folien und Kursinhalte findest du in der <a href="https://portal.futureway-akademie.de/"><b>FutureWay Akademie</b></a> – mit deinem eigenen Zugang.</li>
 </ol>
 </div>
 
 <h2>Alle Tage</h2>
 <div id="alle"></div>
 
-<footer class="leise">Fallfirma Lindgrün Haustechnik GmbH – alle Firmen, Personen und Daten sind erfunden. Stand: 16.12.2026 21:32</footer>
+<footer class="leise">Fallfirma Lindgrün Haustechnik GmbH – alle Firmen, Personen und Daten sind erfunden. Stand: 17.12.2026 08:39</footer>
 </main>
 <script>
 const TAGE = [{"nr": "08", "thema": "1.8 Multi-Agent-Systeme", "datum": "2026-12-16", "datum_lang": "Mittwoch, 16. Dezember 2026", "repo": "https://github.com/THEORIGINALBITTER/ki-automation-tag08-student", "zip": "https://github.com/THEORIGINALBITTER/ki-automation-tag08-student/raw/main/zip/ki-automation-tag08-student.zip", "loesung": "https://github.com/THEORIGINALBITTER/ki-automation-tag08-student/raw/main/zip/ki-automation-tag08-loesung.zip", "stationen": ["Warum mehrere Agenten?", "Rollen festlegen: Aufgabe und Rechte", "Wie kommt der Agent an die Dateien?", "Rechte und Werkzeuge: so wenig wie nötig", "Übergabe als JSON", "Der Prüfer: Macher und Prüfer", "Du gibst frei"]}, {"nr": "09", "thema": "1.8 Orchestrierung und Swarms", "datum": "2026-12-17", "datum_lang": "Donnerstag, 17. Dezember 2026", "repo": "https://github.com/THEORIGINALBITTER/ki-automation-tag09-student", "zip": "https://github.com/THEORIGINALBITTER/ki-automation-tag09-student/raw/main/zip/ki-automation-tag09-student.zip", "loesung": "", "stationen": ["Welches Muster passt?", "Der Chef-Agent", "Der Chef-Auftrag", "Der Schwarm", "Token vervielfachen sich", "Kontrolle: du gibst frei"]}];
+const PORTAL = "https://portal.futureway-akademie.de/";
 const el = (tag, attr = {}, ...kinder) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attr)) e.setAttribute(k, v); e.append(...kinder); return e; };
 const heute = new Date().toLocaleDateString('sv-SE');
 function karte(t, hervor) {
@@ -74,7 +76,8 @@ function karte(t, hervor) {
   const kn = el('div', { class: 'knoepfe' },
     el('a', { class: 'knopf haupt', href: t.zip }, 'Startordner (ZIP)'),
     t.loesung ? el('a', { class: 'knopf', href: t.loesung }, 'Lösung (ZIP)') : el('span', { class: 'knopf aus', title: 'kommt am Ende des Tages' }, 'Lösung folgt'),
-    el('a', { class: 'knopf', href: t.repo }, 'Auf GitHub ansehen'));
+    el('a', { class: 'knopf', href: t.repo }, 'Auf GitHub ansehen'),
+    el('a', { class: 'knopf', href: PORTAL, title: 'Folien und Inhalte – mit deinem eigenen Zugang' }, 'FutureWay Akademie'));
   k.append(kn);
   if (t.stationen.length) k.append(el('ol', { class: 'stationen', 'aria-label': 'Lernpfad' }, ...t.stationen.map(s => el('li', {}, s))));
   return k;
