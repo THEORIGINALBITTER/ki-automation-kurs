@@ -34,6 +34,14 @@ ol.stationen{margin:12px 0 0;padding-left:22px;color:var(--leise);font-size:15px
 ol.stationen li{margin:2px 0}
 .schritte{margin:0;padding-left:22px}.schritte li{margin:4px 0}
 footer{margin-top:48px;font-size:14px}
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:14px}
+.videos .karte{margin:0;display:flex;flex-direction:column;gap:10px}
+.video-rahmen{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--linie)}
+.video-rahmen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;border:0;background:var(--linie);color:var(--ink);font:500 15px/1.4 inherit;cursor:pointer;padding:16px;text-align:center}
+.video-start:hover{color:var(--akzent)}.video-start b{font-size:40px;line-height:1}
+.video-start small{color:var(--leise);font-size:12px;max-width:320px}
+.videos h3{font-size:17px;margin:0}
 </style>
 </head>
 <body>
@@ -58,14 +66,21 @@ footer{margin-top:48px;font-size:14px}
 </ol>
 </div>
 
+<section id="videos-abschnitt" hidden>
+<h2>Videos zum Weiterdenken</h2>
+<p class="leise" style="margin:-6px 0 14px">Vorträge und Gespräche zu den Themen des Kurses. Das Video lädt erst nach deinem Klick (YouTube, ohne Cookies vorab).</p>
+<div class="videos" id="videos"></div>
+</section>
+
 <h2>Alle Tage</h2>
 <div id="alle"></div>
 
-<footer class="leise">Fallfirma Lindgrün Haustechnik GmbH – alle Firmen, Personen und Daten sind erfunden. Stand: 17.12.2026 08:55</footer>
+<footer class="leise">Fallfirma Lindgrün Haustechnik GmbH – alle Firmen, Personen und Daten sind erfunden. Stand: 17.12.2026 09:16</footer>
 </main>
 <script>
 const TAGE = [{"nr": "08", "thema": "1.8 Multi-Agent-Systeme", "datum": "2026-12-16", "datum_lang": "Mittwoch, 16. Dezember 2026", "repo": "https://github.com/THEORIGINALBITTER/ki-automation-tag08-student", "zip": "https://github.com/THEORIGINALBITTER/ki-automation-tag08-student/raw/main/zip/ki-automation-tag08-student.zip", "loesung": "https://github.com/THEORIGINALBITTER/ki-automation-tag08-student/raw/main/zip/ki-automation-tag08-loesung.zip", "stationen": ["Warum mehrere Agenten?", "Rollen festlegen: Aufgabe und Rechte", "Wie kommt der Agent an die Dateien?", "Rechte und Werkzeuge: so wenig wie nötig", "Übergabe als JSON", "Der Prüfer: Macher und Prüfer", "Du gibst frei"]}, {"nr": "09", "thema": "1.9 Orchestrierung und Swarms", "datum": "2026-12-17", "datum_lang": "Donnerstag, 17. Dezember 2026", "repo": "https://github.com/THEORIGINALBITTER/ki-automation-tag09-student", "zip": "https://github.com/THEORIGINALBITTER/ki-automation-tag09-student/raw/main/zip/ki-automation-tag09-student.zip", "loesung": "", "stationen": ["Welches Muster passt?", "Der Chef-Agent", "Der Chef-Auftrag", "Der Schwarm", "Token vervielfachen sich", "Kontrolle: du gibst frei"]}];
 const PORTAL = "https://portal.futureway-akademie.de/";
+const VIDEOS = [{"titel": "KI: Schon wieder Dekaden vergangen – Agentenschwärme", "von": "Prof. Dr. Christian Bauckhage", "kanal": "Mathe by Daniel Jung", "url": "https://www.youtube.com/watch?v=l7pESZavZ7w", "id": "l7pESZavZ7w", "tag": "09"}, {"titel": "KI – Die nächsten 1000 Tage", "von": "Dr. Sven Körner (Aleph Alpha)", "kanal": "Mathe by Daniel Jung", "url": "https://www.youtube.com/watch?v=VouawG1l1dM", "id": "VouawG1l1dM", "tag": ""}];
 const el = (tag, attr = {}, ...kinder) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attr)) e.setAttribute(k, v); e.append(...kinder); return e; };
 const heute = new Date().toLocaleDateString('sv-SE');
 function karte(t, hervor) {
@@ -92,6 +107,24 @@ if (oben) document.getElementById('heute').append(karte(oben, true));
 else document.getElementById('heute').append(el('p', { class: 'leise' }, 'Noch kein Tag veröffentlicht.'));
 const alle = document.getElementById('alle');
 [...sortiert].reverse().forEach(t => alle.append(karte(t, false)));
+// Videos: erst nach Klick einbetten (youtube-nocookie)
+if (VIDEOS.length) {
+  document.getElementById('videos-abschnitt').hidden = false;
+  const liste = document.getElementById('videos');
+  for (const v of VIDEOS) {
+    const rahmen = el('div', { class: 'video-rahmen' });
+    const start = el('button', { type: 'button', class: 'video-start', 'aria-label': 'Video abspielen: ' + v.titel },
+      el('b', { 'aria-hidden': 'true' }, '▶'), 'Video laden', el('small', {}, 'Beim Abspielen verbindet sich die Seite mit YouTube.'));
+    start.onclick = () => rahmen.replaceChildren(el('iframe', { src: 'https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1', title: v.titel,
+      allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: '', referrerpolicy: 'strict-origin-when-cross-origin' }));
+    rahmen.append(start);
+    const kopf = el('div', { class: 'kopf' });
+    if (v.tag) kopf.append(el('a', { class: 'marke akzent', href: '#tag' + v.tag, style: 'text-decoration:none' }, 'Tag ' + v.tag));
+    if (v.von) kopf.append(el('span', { class: 'leise' }, v.von));
+    liste.append(el('article', { class: 'karte' }, rahmen, kopf, el('h3', {}, v.titel),
+      el('a', { href: v.url, class: 'leise', style: 'font-size:14px' }, 'Auf YouTube ansehen' + (v.kanal ? ' · ' + v.kanal : ''))));
+  }
+}
 </script>
 </body>
 </html>
