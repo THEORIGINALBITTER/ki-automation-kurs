@@ -4,6 +4,7 @@ Alle Projekttage mit Startordner und Lösung: **https://theoriginalbitter.github
 
 Folien und Kursinhalte (eigener Zugang): [FutureWay Akademie](https://portal.futureway-akademie.de/)
 
+- Tag 10 · 1.10 Projekttag: Dein Agenten-Team · Freitag, 18. Dezember 2026 – [Startordner](https://github.com/THEORIGINALBITTER/ki-automation-tag10-student/raw/main/zip/ki-automation-tag10-student.zip) · [Repo](https://github.com/THEORIGINALBITTER/ki-automation-tag10-student)
 - Tag 09 · 1.9 Orchestrierung und Swarms · Donnerstag, 17. Dezember 2026 – [Startordner](https://github.com/THEORIGINALBITTER/ki-automation-tag09-student/raw/main/zip/ki-automation-tag09-student.zip) · [Repo](https://github.com/THEORIGINALBITTER/ki-automation-tag09-student)
 - Tag 08 · 1.8 Multi-Agent-Systeme · Mittwoch, 16. Dezember 2026 – [Startordner](https://github.com/THEORIGINALBITTER/ki-automation-tag08-student/raw/main/zip/ki-automation-tag08-student.zip) · [Repo](https://github.com/THEORIGINALBITTER/ki-automation-tag08-student) · [Lösung](https://github.com/THEORIGINALBITTER/ki-automation-tag08-student/raw/main/zip/ki-automation-tag08-loesung.zip)
 
